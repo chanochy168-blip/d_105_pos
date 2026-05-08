@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-_^=*%qt!$nbt)4=*$0$q2zs9ut03728bh(^5sh2!n$$bo$4yzo
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['127.0.0.1', 'localhost']
+ALLOWED_HOSTS = ['chanochy.pythonanywhere.com','127.0.0.1', 'localhost']
 
 
 # Application definition
@@ -120,6 +120,11 @@ STATIC_URL = 'static/'
 
 LOGIN_REDIRECT_URL  = '/sales/products/'   # after login → product catalogue
 LOGOUT_REDIRECT_URL = '/accounts/login/' 
+
+CSRF_TRUSTED_ORIGINS = [
+    'https://chanochy.pythonanywhere.com',
+    'http://chanochy.pythonanywhere.com',
+]
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
