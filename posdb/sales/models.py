@@ -19,8 +19,6 @@ class Product(models.Model):
     stock     = models.PositiveIntegerField(default=0)
     barcode   = models.CharField(max_length=50, unique=True, blank=True)
     is_active = models.BooleanField(default=True)
-
-    # ✅ NEW: Product image field
     image     = models.ImageField(upload_to='products/', blank=True, null=True)
 
     def __str__(self):
@@ -32,10 +30,11 @@ class Product(models.Model):
 
 class Order(models.Model):
     STATUS_CHOICES = [
-        ('open',       'បានបើក'),
-        ('paid',       'បានបង់'),
-        ('refunded',   'បានសង'),
-        ('cancelled',  'បានលុបចោល'),
+        ('open',       'Open'),
+        ('on_hold',    'On Hold'),
+        ('paid',       'Paid'),
+        ('refunded',   'Refunded'),
+        ('cancelled',  'Cancelled'),
     ]
 
     cashier    = models.ForeignKey(
@@ -53,12 +52,12 @@ class Order(models.Model):
         subtotal = sum(item.subtotal for item in self.items.all())
         try:
             return subtotal - self.discount.amount
-        except Discount.DoesNotExist:
+        except:
             return subtotal
 
     def __str__(self):
         name = self.cashier.username if self.cashier else 'unknown'
-        return f"Order #{self.pk}  [{self.status.upper()}]  by {name}  —  ${self.total:.2f}"
+        return f"Order #{self.pk} [{self.status.upper()}] by {name} — ${self.total:.2f}"
 
     class Meta:
         ordering = ['-created_at']
@@ -70,7 +69,7 @@ class Discount(models.Model):
     amount      = models.DecimalField(max_digits=6, decimal_places=2)
 
     def __str__(self):
-        return f"{self.description} (—${self.amount}) នៅការបញ្ជាទិញ #{self.order.pk}"
+        return f"{self.description} (—${self.amount}) on Order #{self.order.pk}"
 
 
 class OrderItem(models.Model):
@@ -84,4 +83,4 @@ class OrderItem(models.Model):
         return self.unit_price * self.quantity
 
     def __str__(self):
-        return f"{self.quantity} × {self.product.name}  @  ${self.unit_price}"
+        return f"{self.quantity} × {self.product.name} @ ${self.unit_price}"
